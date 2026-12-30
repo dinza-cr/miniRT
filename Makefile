@@ -2,13 +2,12 @@ NAME        := minirt
 CC          := cc
 CFLAGS      := -Wall -Wextra -Werror
 CPPFLAGS    := -Iinclude -Ilibft
-LDLIBS      := -lm -lz
+LDLIBS      := -lm
 
 SRC_DIR     := src
 OBJ_DIR     := obj
 SRC         := $(SRC_DIR)/main.c \
 	$(SRC_DIR)/exec/canva.c \
-	$(SRC_DIR)/exec/png.c \
 	$(SRC_DIR)/exec/color.c \
 	$(SRC_DIR)/exec/comps.c \
 	$(SRC_DIR)/exec/get_next_line.c \
@@ -71,7 +70,7 @@ tests: $(CORE_OBJ) $(TEST_OBJ) $(LIBFT)
 clean:
 	$(RM) -r $(OBJ_DIR)
 	$(RM) $(TEST_NAME)
-	$(RM) canva.png
+	$(RM) canva.ppm
 	$(MAKE) -C $(LIBFT_DIR) clean CC="$(CC)"
 
 fclean: clean

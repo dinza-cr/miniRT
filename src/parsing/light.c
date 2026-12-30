@@ -90,6 +90,7 @@ int	is_shadowed(t_world *world, t_tuple point)
 	r = cons_ray(point, direction);
 	intersections = iop_intersect_world(world, r);
 	h = iop_hit(intersections);
+	dest_intersections(&intersections);
 	if (h != INFINITY && h < distance)
 		return (1);
 	else

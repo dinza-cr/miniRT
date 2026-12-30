@@ -34,8 +34,16 @@ t_world	*cons_world(void)
 //destructor
 void	dest_world(t_world *world)
 {
+	t_shape	*next;
+
 	if (!world)
 		return ;
+	while (world->shapes)
+	{
+		next = world->shapes->next;
+		free(world->shapes);
+		world->shapes = next;
+	}
 	free(world);
 }
 

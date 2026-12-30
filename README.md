@@ -8,10 +8,14 @@ miniRT is a small ray tracer written in C. Its goal is to introduce the main
 concepts of computer-generated images: rays, camera projection, intersections,
 surface normals, lighting, shadows and matrix transformations.
 
-The program reads a scene from a `.rt` file, renders it at 1000 × 1000 pixels and
+The program reads a scene from a `.rt` file, renders it at 500 × 500 pixels and
 writes the result to `canva.ppm`. The generated image uses the portable pixmap
 PPM format in its textual `P3` representation, so it can be inspected directly
 or opened with most image viewers.
+
+A PNG version, with a transparent background, is available on the
+[`png`](https://github.com/dinza-cr/miniRT/tree/png) branch (see
+[PNG output](#png-output)).
 
 Supported scene elements include:
 
@@ -80,13 +84,27 @@ make tests   # Compile and run the Criterion test suite
 Run miniRT with exactly one `.rt` scene:
 
 ```sh
-./minirt scenes/solo_sphere.rt
+./minirt scenes/sphere.rt
 ```
 
 The rendered image is written to `canva.ppm` in the current directory. Running
 the program again replaces the previous image.
 
 The result can be opened with an image viewer that supports PPM.
+
+### PNG output
+
+If zlib is available on your system, the `png` branch can be used instead to
+write the image to `canva.png`:
+
+```sh
+sudo apt install zlib1g-dev   # Debian or Ubuntu
+git switch png
+make re
+./minirt scenes/sphere.rt
+```
+
+Pixels whose rays miss all objects are transparent in the PNG image.
 
 ### Scene format
 

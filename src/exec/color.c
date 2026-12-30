@@ -46,7 +46,7 @@ t_color	color_at_sample(t_world *world, t_ray r, int *opaque)
 	*opaque = 0;
 	xs = iop_intersect_world(world, r);
 	if (xs.count <= 0 || !xs.solutions)
-		return (cons_color(0, 0, 0));
+		return (dest_intersections(&xs), cons_color(0, 0, 0));
 	hit = iop_hit(xs);
 	if (hit == INFINITY)
 	{
